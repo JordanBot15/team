@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>👥 Team</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade { animation: fadeIn 0.4s ease-out forwards; opacity: 0; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white min-h-screen">
+  
+  <div class="max-w-5xl mx-auto px-4 py-8">
+    
+    <!-- Header -->
+    <header class="text-center mb-10">
+      <h1 class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent inline-flex items-center gap-3">
+        <span>👥</span> Team
+      </h1>
+      <p class="text-slate-400 mt-2 text-sm">Meet your AI workforce</p>
+    </header>
+
+    <!-- Team Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="team"></div>
+    
+    <!-- Footer -->
+    <footer class="text-center mt-10 text-slate-500 text-xs">
+      <a href="https://jordanbot15.github.io/tasks/" class="text-emerald-400 hover:underline">🎯 Task Board</a> · 
+      <a href="https://jordanbot15.github.io/second-brain/" class="text-emerald-400 hover:underline">🧠 Second Brain</a>
+    </footer>
+  </div>
+
+  <script>
+    const team = [
+      {
+        name: "Jordan",
+        role: "Main Agent",
+        description: "Primary AI assistant - coordinates all work, communicates with Himanshu",
+        status: "active",
+        avatar: "🤖",
+        skills: ["General assistance", "Coordination", "Project management"],
+        color: "emerald"
+      },
+      {
+        name: "Dev",
+        role: "Developer",
+        description: "Handles coding tasks, builds apps, fixes bugs, manages repos",
+        status: "available",
+        avatar: "👨‍💻",
+        skills: ["Coding", "Debugging", "Git", "Deployment", "API integration"],
+        color: "blue"
+      },
+      {
+        name: "Writer",
+        role: "Content Creator",
+        description: "Writes blog posts, documentation, creates content",
+        status: "available",
+        avatar: "✍️",
+        skills: ["Blog writing", "Documentation", "Content creation", "SEO"],
+        color: "purple"
+      },
+      {
+        name: "PM",
+        role: "Project Manager",
+        description: "Manages task board, tracks progress, schedules, reminders",
+        status: "available",
+        avatar: "📋",
+        skills: ["Task management", "Scheduling", "Reminders", "Progress tracking"],
+        color: "amber"
+      }
+    ];
+    
+    const colorClasses = {
+      emerald: { bg: 'from-emerald-500/20', border: 'border-emerald-500/30', text: 'text-emerald-400', dot: 'bg-emerald-400' },
+      blue: { bg: 'from-blue-500/20', border: 'border-blue-500/30', text: 'text-blue-400', dot: 'bg-blue-400' },
+      purple: { bg: 'from-purple-500/20', border: 'border-purple-500/30', text: 'text-purple-400', dot: 'bg-purple-400' },
+      amber: { bg: 'from-amber-500/20', border: 'border-amber-500/30', text: 'text-amber-400', dot: 'bg-amber-400' }
+    };
+    
+    function render() {
+      const container = document.getElementById('team');
+      container.innerHTML = team.map((member, i) => {
+        const colors = colorClasses[member.color];
+        return `
+          <div class="bg-gradient-to-br ${colors.bg} to-transparent backdrop-blur-md rounded-2xl p-6 border ${colors.border} animate-fade" style="animation-delay: ${i * 100}ms">
+            <div class="flex items-start gap-4">
+              <div class="text-4xl">${member.avatar}</div>
+              <div class="flex-1">
+                <div class="flex items-center gap-2">
+                  <h3 class="text-xl font-bold">${member.name}</h3>
+                  <span class="w-2 h-2 rounded-full ${colors.dot} shadow-lg"></span>
+                </div>
+                <p class="${colors.text} text-sm font-medium">${member.role}</p>
+              </div>
+            </div>
+            <p class="text-slate-300 mt-3 text-sm">${member.description}</p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              ${member.skills.map(skill => `
+                <span class="text-xs px-2 py-1 rounded-full bg-white/10 text-slate-300">${skill}</span>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    
+    render();
+  </script>
+</body>
+</html>
